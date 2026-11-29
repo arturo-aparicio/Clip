@@ -51,9 +51,9 @@ class Store:
         return row[0] if row else None
 
     def search(self, query: str):
-        # instr() is case-sensitive in SQLite
+        # case-insensitive substring match
         return self.db.execute(
-            "SELECT id, text, pinned FROM entries WHERE instr(text, ?) > 0 ORDER BY id DESC",
+            "SELECT id, text, pinned FROM entries WHERE instr(lower(text), lower(?)) > 0 ORDER BY id DESC",
             (query,),
         ).fetchall()
 
