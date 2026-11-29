@@ -1,0 +1,96 @@
+[
+  {
+    "title": "clip search is case-sensitive",
+    "labels": [
+      "bug",
+      "good first issue"
+    ],
+    "body": "**Steps**\n1. Copy the text `Hello World`\n2. Run `clip search hello`\n\n**Expected:** the entry is found.\n**Actual:** no results. `clip search Hello` works.\n\nClip 0.4.2, macOS 14."
+  },
+  {
+    "title": "High CPU usage from `clip watch` on macOS",
+    "labels": [
+      "bug",
+      "performance"
+    ],
+    "body": "`clip watch` sits at 8-12% CPU on my M1 even when idle. Activity Monitor shows lots of short-lived `pbpaste` and `osascript` processes.\n\nSetting `poll_interval_ms = 1000` helps but it feels like polling shouldn't spawn a process every cycle.\n\nClip 0.4.2."
+  },
+  {
+    "title": "`clip watch` crashes with a traceback when wl-paste is missing",
+    "labels": [
+      "bug",
+      "linux"
+    ],
+    "body": "On Fedora with Wayland, without `wl-clipboard` installed:\n\n```\nFileNotFoundError: [Errno 2] No such file or directory: 'wl-paste'\n```\n\nIt would be friendlier to print which package to install."
+  },
+  {
+    "title": "`clip clear` deletes pinned entries",
+    "labels": [
+      "bug"
+    ],
+    "body": "I pinned three snippets, ran `clip clear`, and they were gone. I expected pinned entries to survive, since pinning protects them from `max_entries` trimming.\n\nMaybe add `clip clear --all` for the destructive behavior."
+  },
+  {
+    "title": "Config file ignored when XDG_CONFIG_HOME is set",
+    "labels": [
+      "bug",
+      "linux"
+    ],
+    "body": "I keep dotfiles in `$XDG_CONFIG_HOME` (`~/dotfiles/config`). Clip always reads `~/.config/clip/config.toml`, so my settings have no effect. `clip config` shows the hardcoded path."
+  },
+  {
+    "title": "Support image clipboard entries",
+    "labels": [
+      "enhancement"
+    ],
+    "body": "Would love to keep screenshots and copied images in history, with `clip list` showing a placeholder like `[image 1024x768 PNG]`. Currently images are silently skipped."
+  },
+  {
+    "title": "Encrypt history at rest",
+    "labels": [
+      "enhancement",
+      "security"
+    ],
+    "body": "History is stored in plain SQLite, which is a concern if the laptop is lost. Could Clip support an `encrypt = true` option, with the key in the OS keychain? SQLCipher might be an option."
+  },
+  {
+    "title": "Windows support",
+    "labels": [
+      "enhancement",
+      "help wanted"
+    ],
+    "body": "Is a Windows port planned? `read_clipboard()` raises `Unsupported platform: Windows`. PowerShell's `Get-Clipboard` could be used the same way `pbpaste` is on macOS."
+  },
+  {
+    "title": "Add `--json` output to `clip list` and `clip search`",
+    "labels": [
+      "enhancement",
+      "good first issue"
+    ],
+    "body": "Machine-readable output would make it easy to pipe into `jq` or fzf. Suggested shape: `[{\"id\": 12, \"text\": \"...\", \"pinned\": false}]`."
+  },
+  {
+    "title": "ignore_apps doesn't work on Linux, so how do I exclude my password manager?",
+    "labels": [
+      "question",
+      "documentation",
+      "linux"
+    ],
+    "body": "I added `ignore_apps = [\"KeePassXC\"]` on Ubuntu (X11) but its passwords still show up in `clip list`. The docs don't say this is macOS-only except in one table row. Is there a workaround?"
+  },
+  {
+    "title": "Document `redact_patterns` syntax and examples",
+    "labels": [
+      "documentation"
+    ],
+    "body": "The config docs mention `redact_patterns` but don't say which regex flavor is used or show examples for common cases (credit cards, API keys, emails). Also unclear whether patterns apply before or after the duplicate check."
+  },
+  {
+    "title": "Sync history across devices",
+    "labels": [
+      "enhancement",
+      "discussion"
+    ],
+    "body": "Would be nice to have the same history on my laptop and desktop, maybe via a user-provided S3 bucket or a Git remote. Opening this for discussion, since it conflicts with the local-only design."
+  }
+]

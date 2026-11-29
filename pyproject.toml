@@ -1,0 +1,8 @@
+[project]
+name = "clip-history"
+version = "0.4.2"
+description = "A command-line clipboard history manager (fictional demo project)"
+requires-python = ">=3.11"
+
+[project.scripts]
+clip = "clip.cli:main"
