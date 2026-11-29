@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `clip search` is now case-insensitive (`clip search hello` finds `Hello World`).
+
 ## 0.4.2
 - Fixed `clip list` showing entries in the wrong order after `clip pin`.
 - `clip watch` now skips empty clipboard contents.
